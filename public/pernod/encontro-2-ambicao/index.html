@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Encontro 2 · Ambição | Traivi para Pernod Ricard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Identidade Traivi: preto, branco, cinzas, amarelo só no destaque. */
+  :root{
+    color-scheme:light;
+    --bg:#FFFFFF; --surface:#FAFAFA; --ink:#000000; --ink-2:#4A4A4A; --ink-3:#8A8A8A;
+    --line:#E4E4E4; --line-2:#D8D8D8; --track:#EFEFEF;
+    --invert-bg:#000000; --invert-ink:#FFFFFF; --invert-ink-2:#C9C9C9;
+    --accent:#FFC300;
+    --font-display:'Sora','Helvetica Neue',Arial,sans-serif;
+    --font-body:'Inter','Helvetica Neue',Arial,sans-serif;
+    --maxw:960px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--font-body); font-size:16px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-left:max(16px, env(safe-area-inset-left, 0px));
+    padding-right:max(16px, env(safe-area-inset-right, 0px));
+    padding-block:48px 64px;
+  }
+  img{max-width:100%}
+  .wrap{max-width:var(--maxw); margin:0 auto}
+  h1,h2,h3,.num{font-family:var(--font-display)}
+  .num{font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+
+  .masthead{display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:40px}
+  .masthead img{height:30px; width:auto}
+  .masthead img.client{height:36px}
+  .eyebrow{font-size:12px; font-weight:700; letter-spacing:.2em; color:var(--ink-3); text-transform:uppercase}
+  h1{font-size:clamp(30px,5.2vw,46px); font-weight:700; line-height:1.1; margin:10px 0 0; text-wrap:balance}
+  .dek{color:var(--ink-2); margin-top:12px; max-width:62ch}
+
+  section{margin-top:56px}
+  h2{font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-3); margin:0 0 20px}
+
+  .hero{background:var(--invert-bg); color:var(--invert-ink); border-radius:18px; padding:32px}
+  .hero-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:28px}
+  .stat .k{font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--invert-ink-2)}
+  .stat .v{font-size:clamp(34px,6vw,46px); font-weight:700; line-height:1.05; margin-top:8px}
+  .stat .v small{font-size:.45em; font-weight:700}
+  .stat .s{font-size:13px; color:var(--invert-ink-2); margin-top:8px; line-height:1.4}
+  .stat.lead .k{color:var(--accent)}
+  .hero-foot{display:flex; align-items:center; gap:12px; margin-top:28px; padding-top:22px; border-top:1px solid rgba(128,128,128,.35); font-size:15px; color:var(--invert-ink-2)}
+  .hero-foot b{color:var(--invert-ink); font-family:var(--font-display)}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--accent); flex:none}
+
+  .turmas{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+  .turma{border:1px solid var(--line); border-radius:16px; padding:24px; background:var(--surface); min-width:0}
+  .turma h3{font-size:19px; font-weight:700; margin:0}
+  .turma .when{font-size:13px; color:var(--ink-3); margin-top:4px}
+  .turma .nps{font-size:40px; font-weight:700; line-height:1; margin-top:18px}
+  .turma .nps span{font-size:13px; font-family:var(--font-body); font-weight:700; letter-spacing:.14em; color:var(--ink-3); display:block; margin-bottom:6px}
+  dl{margin:0}
+  .kv{display:flex; justify-content:space-between; gap:12px; font-size:14px; padding:9px 0; border-top:1px solid var(--line)}
+  .kv:first-of-type{margin-top:18px}
+  .kv dt{color:var(--ink-2)}
+  .kv dd{margin:0; font-weight:600; font-variant-numeric:tabular-nums}
+  .turma .top{margin:16px 0 0; padding-top:14px; border-top:1px solid var(--line); font-size:13px; color:var(--ink-2); line-height:1.45}
+  .turma .top b{color:var(--ink); font-weight:600}
+
+  .bars{display:flex; flex-direction:column; gap:12px}
+  .bar{display:grid; grid-template-columns:minmax(0,190px) 1fr 44px; align-items:center; gap:14px}
+  .bar .lbl{font-size:15px; font-weight:600; min-width:0}
+  .bar .track{height:12px; background:var(--track); border-radius:6px; overflow:hidden}
+  .bar .fill{height:100%; background:var(--ink); border-radius:6px}
+  .bar .val{font-size:15px; text-align:right; color:var(--ink-2); font-variant-numeric:tabular-nums}
+  @media (max-width:520px){
+    .bar{grid-template-columns:1fr 44px; grid-template-areas:"lbl val" "track track"; row-gap:6px}
+    .bar .lbl{grid-area:lbl} .bar .val{grid-area:val} .bar .track{grid-area:track}
+  }
+  .cap{font-size:13px; color:var(--ink-3); margin-top:14px; max-width:68ch}
+
+  .quotes{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px}
+  blockquote{margin:0; border:1px solid var(--line); border-radius:14px; padding:20px 22px; background:var(--surface); min-width:0}
+  blockquote p{margin:0; font-size:16px; line-height:1.45}
+  blockquote footer{margin-top:12px; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3)}
+
+  .pledges{display:flex; flex-direction:column; gap:10px}
+  .pledge{display:flex; gap:14px; align-items:flex-start; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .pledge:last-child{border-bottom:0; padding-bottom:0}
+  .pledge .mark{width:7px; height:7px; border-radius:50%; background:var(--ink-3); margin-top:9px; flex:none}
+  .pledge p{margin:0; min-width:0}
+
+  .method{border-top:1px solid var(--line); margin-top:56px; padding-top:24px; font-size:13px; color:var(--ink-3); line-height:1.6}
+  .method h2{margin-bottom:12px}
+  .method ul{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px}
+  .sig{margin-top:28px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:13px; color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <img src="/assets/logos/traivi.png" alt="Traivi">
+    <img class="client" src="/assets/logos/pernod-ricard.png" alt="Pernod Ricard">
+  </div>
+
+  <header>
+    <div class="eyebrow">Academia Comercial · Encontro 2</div>
+    <h1>Síntese dos resultados do encontro Ambição</h1>
+    <p class="dek">Ambição, em três turmas, nos dias 30 de novembro e 1º de dezembro de 2026. Todos os números vêm da pesquisa respondida ao fim de cada encontro, por 92 participantes.</p>
+  </header>
+
+  <section>
+    <h2>Resultado consolidado</h2>
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="stat lead">
+          <div class="k">NPS geral</div>
+          <div class="v num">81,5</div>
+          <div class="s">77 promotores · 13 neutros<br>2 detratores</div>
+        </div>
+        <div class="stat">
+          <div class="k">Energia no fim</div>
+          <div class="v num">9,5<small>/10</small></div>
+          <div class="s">87% saíram com<br>energia 9 ou 10</div>
+        </div>
+        <div class="stat">
+          <div class="k">Respostas</div>
+          <div class="v num">92</div>
+          <div class="s">nas três turmas</div>
+        </div>
+      </div>
+      <div class="hero-foot"><span class="dot"></span><span>Os 2 detratores deram nota 4 ao NPS, mas 10 à energia e comentários positivos (“provocativo e dinâmico”, “prático e direto”). É provável que tenha sido erro de digitação ou de leitura da escala. As notas foram mantidas como dadas; sem elas, o NPS geral seria <b>85,6</b>.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Turma a turma</h2>
+    <div class="turmas">
+      <article class="turma">
+        <h3>Turma 1</h3>
+        <div class="when">30 de novembro</div>
+        <div class="nps num"><span>NPS</span>90,6</div>
+        <dl>
+          <div class="kv"><dt>Respostas</dt><dd>32</dd></div>
+          <div class="kv"><dt>Energia</dt><dd>9,8</dd></div>
+          <div class="kv"><dt>Detratores</dt><dd>1*</dd></div>
+        </dl>
+        <p class="top">Mais citados: <b>objetivos claros e OKRs</b> (14), <b>autoconfiança</b> (6) e <b>persistência e disciplina</b> (6).</p>
+      </article>
+
+      <article class="turma">
+        <h3>Turma 2</h3>
+        <div class="when">30 de novembro</div>
+        <div class="nps num"><span>NPS</span>74,3</div>
+        <dl>
+          <div class="kv"><dt>Respostas</dt><dd>35</dd></div>
+          <div class="kv"><dt>Energia</dt><dd>9,5</dd></div>
+          <div class="kv"><dt>Detratores</dt><dd>0</dd></div>
+        </dl>
+        <p class="top">Mais citados: <b>objetivos claros e OKRs</b> (12), <b>persistência e disciplina</b> (8) e <b>otimismo e pensamento positivo</b> (8).</p>
+      </article>
+
+      <article class="turma">
+        <h3>Turma 3</h3>
+        <div class="when">1º de dezembro</div>
+        <div class="nps num"><span>NPS</span>80,0</div>
+        <dl>
+          <div class="kv"><dt>Respostas</dt><dd>25</dd></div>
+          <div class="kv"><dt>Energia</dt><dd>9,2</dd></div>
+          <div class="kv"><dt>Detratores</dt><dd>1*</dd></div>
+        </dl>
+        <p class="top">Mais citados: <b>objetivos claros e OKRs</b> (11), <b>autoconfiança</b> (7) e <b>otimismo e pensamento positivo</b> (5).</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que se comprometeram a fazer</h2>
+    <div class="bars">
+      <div class="bar"><div class="lbl">Objetivos claros e OKRs</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val num">37</div></div>
+      <div class="bar"><div class="lbl">Persistência e disciplina</div><div class="track"><div class="fill" style="width:46%"></div></div><div class="val num">17</div></div>
+      <div class="bar"><div class="lbl">Otimismo e pensamento positivo</div><div class="track"><div class="fill" style="width:46%"></div></div><div class="val num">17</div></div>
+      <div class="bar"><div class="lbl">Autoconfiança</div><div class="track"><div class="fill" style="width:41%"></div></div><div class="val num">15</div></div>
+      <div class="bar"><div class="lbl">Planejar e organizar</div><div class="track"><div class="fill" style="width:35%"></div></div><div class="val num">13</div></div>
+      <div class="bar"><div class="lbl">Dimensionar os problemas</div><div class="track"><div class="fill" style="width:19%"></div></div><div class="val num">7</div></div>
+      <div class="bar"><div class="lbl">Técnica dos 3 cenários</div><div class="track"><div class="fill" style="width:16%"></div></div><div class="val num">6</div></div>
+    </div>
+    <p class="cap">Temas identificados nos 92 compromissos escritos. Um mesmo compromisso pode entrar em mais de um tema, e 16 compromissos genéricos (como “aplicar os conceitos aprendidos”) não entraram em nenhum.</p>
+  </section>
+
+  <section>
+    <h2>Compromissos, nas palavras deles</h2>
+    <div class="pledges">
+      <div class="pledge"><span class="mark"></span><p>“Vou transformar meu plano de On trade em um OKR simples e com 5 objetivos claros.”</p></div>
+      <div class="pledge"><span class="mark"></span><p>“Ficar mais tranquilo quando surgem problemas. Entender o que é uma bomba e o que eu preciso apenas ter calma, respirar e resolver.”</p></div>
+      <div class="pledge"><span class="mark"></span><p>“Pensar sempre em 3 cenários para as situações mais desafiadoras.”</p></div>
+      <div class="pledge"><span class="mark"></span><p>“Vou definir meus OKRs, profissionais e para a vida. Vou utilizar as técnicas de confiança e perseverança, assumindo uma postura ativa e otimista.”</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que disseram</h2>
+    <div class="quotes">
+      <blockquote><p>“Conteúdos excelentes, atuais e inspiradores!! Parabéns!!”</p><footer>Turma 1</footer></blockquote>
+      <blockquote><p>“Faz repensar toda sua postura, mentalidade e abre um tempo para reflexão e busca por melhorias.”</p><footer>Turma 1</footer></blockquote>
+      <blockquote><p>“Muito produtiva. Consegui manter o foco no treinamento durante todo o tempo.”</p><footer>Turma 2</footer></blockquote>
+      <blockquote><p>“Conteúdo prático e condução leve.”</p><footer>Turma 2</footer></blockquote>
+      <blockquote><p>“Conteúdo diferenciado e bem superior aos já vistos por mim antes.”</p><footer>Turma 3</footer></blockquote>
+      <blockquote><p>“Realmente me senti mais motivada e com mais clareza sobre meu futuro e possíveis atitudes de melhoria.”</p><footer>Turma 3</footer></blockquote>
+    </div>
+  </section>
+
+  <div class="method">
+    <h2>Como estes números foram apurados</h2>
+    <ul>
+      <li>Pesquisa respondida ao fim de cada encontro: 32 respostas na Turma 1, 35 na Turma 2 e 25 na Turma 3.</li>
+      <li>NPS = % de promotores (notas 9 e 10) menos % de detratores (notas de 0 a 6), na escala de −100 a 100.</li>
+      <li>* Nas Turmas 1 e 3, o único detrator deu nota 4 ao NPS e 10 à energia, com comentário positivo, o que sugere erro na marcação. Sem essas notas, o NPS seria 96,8 na Turma 1 e 87,5 na Turma 3.</li>
+      <li>Energia é a autoavaliação de energia ao fim do encontro, de 0 a 10; o número mostrado é a média.</li>
+      <li>Os temas dos compromissos são uma classificação por palavra-chave sobre as respostas escritas, e não uma pergunta fechada da pesquisa.</li>
+      <li>Depoimentos e compromissos reproduzidos sem identificação, como foram escritos.</li>
+    </ul>
+    <div class="sig">
+      <span>Traivi para Pernod Ricard Brasil</span>
+      <span>Dezembro de 2026</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
